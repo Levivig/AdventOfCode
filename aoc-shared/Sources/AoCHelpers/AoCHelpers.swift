@@ -1,11 +1,9 @@
 import Foundation
 
-public func readInput(_ filename: String, day: Int) -> String {
-    let projectRoot = URL(fileURLWithPath: #filePath)
-        .deletingLastPathComponent() // helpers
+public func readInput(_ filename: String, relativeTo sourceFile: String) -> String {
+    let dayDirectory = URL(fileURLWithPath: sourceFile)
         .deletingLastPathComponent() // swift
-        .deletingLastPathComponent() // AdventOfCode2026
-    let dayDirectory = projectRoot.appendingPathComponent(String(format: "day%02d", day))
+        .deletingLastPathComponent() // dayNN
     return try! String(contentsOf: dayDirectory.appendingPathComponent(filename), encoding: .utf8)
         .trimmingCharacters(in: .whitespacesAndNewlines)
 }
@@ -42,6 +40,7 @@ public func runTests(_ tests: () -> [Bool]) {
 
 public func runDay<Part1: CustomStringConvertible, Part2: CustomStringConvertible>(
     _ day: Int,
+    sourceFile: String,
     part1: (String) -> Part1,
     part2: (String) -> Part2,
     test: () -> Void
@@ -49,7 +48,7 @@ public func runDay<Part1: CustomStringConvertible, Part2: CustomStringConvertibl
     if CommandLine.arguments.dropFirst().first == "--test" {
         test()
     } else {
-        let input = readInput("input.txt", day: day)
+        let input = readInput("input.txt", relativeTo: sourceFile)
         print("Part 1: \(part1(input))")
         print("Part 2: \(part2(input))")
     }

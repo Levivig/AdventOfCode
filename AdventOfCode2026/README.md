@@ -29,9 +29,9 @@ make test IMPL=python         # test only Python days
 make test IMPL=swift          # test only Swift days
 ```
 
-Use `DAY=2` instead of a positional day if you prefer. You can scaffold Python and Swift in either order; setup will not overwrite existing solutions or input files. Starter files live in `.templates/`.
+Use `DAY=2` instead of a positional day if you prefer. You can scaffold Python and Swift in either order; setup will not overwrite existing solutions or input files. Both years use the starter files in [`../.templates/`](../.templates/) and the common Make rules in [`../aoc-shared/Makefile.days`](../aoc-shared/Makefile.days).
 
-Python uses the standard-library `unittest` module. Swift uses a small Swift package (no Xcode project); each day imports shared `readInput`, `check`, `testCase`, `runTests`, and `runDay` functions from `swift/helpers/`. Swift tests run in release configuration and print named `test_example` and `test_input` results, plus a timed summary (`make run ... IMPL=swift` still uses debug). The Makefile syncs `Package.swift` with existing `dayNN/swift/main.swift` files before Swift runs and tests, so deleting a day removes its target too. If you add or remove a day and then run Swift without Make, run `make sync-swift-days` first; then use `swift run Day01` or `swift run -c release Day01 --test`.
+Python uses the standard-library `unittest` module. Swift uses a small Swift package (no Xcode project); each day imports `readInput`, `check`, `testCase`, `runTests`, and `runDay` from the single local [`AoCHelpers` package](../aoc-shared/). Swift tests run in release configuration and print named `test_example` and `test_input` results, plus a timed summary (`make run ... IMPL=swift` still uses debug). The Makefile syncs `Package.swift` with existing `dayNN/swift/main.swift` files before Swift runs and tests, so deleting a day removes its target too. If you add or remove a day and then run Swift without Make, run `make sync-swift-days` first; then use `swift run Day01` or `swift run -c release Day01 --test`.
 
 ## Links
 

@@ -1,6 +1,6 @@
 from pathlib import Path
 
-def solve(input_data: str) -> str:
+def part1(input_data: str) -> str:
     """Return the answers for both puzzle parts."""
 
     current = 50
@@ -42,14 +42,10 @@ def part2(input_data: str) -> str:
 
 
 def read_input(filename: str) -> str:
-    return (Path(__file__).parent / filename).read_text().strip()
+    return (Path(__file__).parent.parent / filename).read_text().strip()
 
 
 if __name__ == "__main__":
-    print("Day 01")
-    print(solve(read_input("example.txt")))
-    print(solve(read_input("input.txt")))
-
-    print("Day 02")
-    print(part2(read_input("example.txt")))
-    print(part2(read_input("input.txt")))
+    input_data = read_input("input.txt")
+    print(f"Part 1: {part1(input_data)}")
+    print(f"Part 2: {part2(input_data)}")

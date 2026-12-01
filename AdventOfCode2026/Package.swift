@@ -10,12 +10,11 @@ let package = Package(
     products: days.map { day in
         .executable(name: "Day\(day)", targets: ["Day\(day)"])
     },
-    targets: [
-        .target(name: "AoCHelpers", path: "swift/helpers")
-    ] + days.map { day in
+    dependencies: [.package(path: "../aoc-shared")],
+    targets: days.map { day in
         .executableTarget(
             name: "Day\(day)",
-            dependencies: ["AoCHelpers"],
+            dependencies: [.product(name: "AoCHelpers", package: "aoc-shared")],
             path: "day\(day)/swift"
         )
     }

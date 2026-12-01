@@ -1,6 +1,7 @@
 import AoCHelpers
 
 let day = 1
+let sourceFile = #filePath
 
 func part1(_ inputData: String) -> Int {
     solve(inputData, mostCommon: true)
@@ -20,8 +21,8 @@ func solve(_ inputData: String, mostCommon: Bool) -> Int {
 
 func test() {
     runTests {
-        let example = readInput("example.txt", day: day)
-        let input = readInput("input.txt", day: day)
+        let example = readInput("example.txt", relativeTo: sourceFile)
+        let input = readInput("input.txt", relativeTo: sourceFile)
         return [
             testCase("example", day: day, checks: [
                 check(part1(example), equals: 186276, "part 1"),
@@ -35,4 +36,4 @@ func test() {
     }
 }
 
-runDay(day, part1: part1, part2: part2, test: test)
+runDay(day, sourceFile: sourceFile, part1: part1, part2: part2, test: test)
