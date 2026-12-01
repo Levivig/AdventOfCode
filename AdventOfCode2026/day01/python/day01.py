@@ -23,7 +23,7 @@ def solve(input_data: str, reverse: bool = True) -> int:
 
 
 def read_input(filename: str) -> str:
-    return (Path(__file__).parent / filename).read_text().strip()
+    return (Path(__file__).parent.parent / filename).read_text().strip()
 
 
 if __name__ == "__main__":

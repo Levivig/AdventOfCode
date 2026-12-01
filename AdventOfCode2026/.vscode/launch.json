@@ -1,0 +1,84 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:AdventOfCode2026}",
+            "name": "Debug Day01",
+            "target": "Day01",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug Day01"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:AdventOfCode2026}",
+            "name": "Release Day01",
+            "target": "Day01",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release Day01"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:AdventOfCode2026}",
+            "name": "Debug Day25",
+            "target": "Day25",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug Day25"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:AdventOfCode2026}",
+            "name": "Release Day25",
+            "target": "Day25",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release Day25"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:AdventOfCode2026}",
+            "name": "Debug Day24",
+            "target": "Day24",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug Day24"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:AdventOfCode2026}",
+            "name": "Release Day24",
+            "target": "Day24",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release Day24"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:AdventOfCode2026}",
+            "name": "Debug Day02",
+            "target": "Day02",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug Day02"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:AdventOfCode2026}",
+            "name": "Release Day02",
+            "target": "Day02",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release Day02"
+        }
+    ]
+}

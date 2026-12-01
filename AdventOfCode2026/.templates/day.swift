@@ -1,4 +1,6 @@
-import Foundation
+import AoCHelpers
+
+let day = DAY_NUMBER
 
 func part1(_ inputData: String) -> String {
     // Solution here.
@@ -10,31 +12,21 @@ func part2(_ inputData: String) -> String {
     return inputData
 }
 
-// Read the same files as python/dayDAY_NUMBER/dayDAY_NUMBER.py, regardless of the working directory.
-func readInput(_ filename: String) -> String {
-    let dayDirectory = URL(fileURLWithPath: #filePath)
-        .deletingLastPathComponent()
-        .deletingLastPathComponent()
-        .appendingPathComponent("python/dayDAY_NUMBER")
-    return try! String(contentsOf: dayDirectory.appendingPathComponent(filename), encoding: .utf8)
-        .trimmingCharacters(in: .whitespacesAndNewlines)
-}
-
 func test() {
-    let example = readInput("example.txt")
-    precondition(part1(example) == "") // Replace with the expected part 1 example answer.
-    precondition(part2(example) == "") // Replace with the expected part 2 example answer.
-
-    let input = readInput("input.txt")
-    precondition(part1(input) == "") // Replace with the expected part 1 input answer.
-    precondition(part2(input) == "") // Replace with the expected part 2 input answer.
-    print("Day DAY_NUMBER tests passed")
+    runTests {
+        let example = readInput("example.txt", day: day)
+        let input = readInput("input.txt", day: day)
+        return [
+            testCase("example", day: day, checks: [
+                check(part1(example), equals: "", "part 1"), // Replace with the expected answer.
+                check(part2(example), equals: "", "part 2"),
+            ]),
+            testCase("input", day: day, checks: [
+                check(part1(input), equals: "", "part 1"),
+                check(part2(input), equals: "", "part 2"),
+            ]),
+        ]
+    }
 }
 
-if CommandLine.arguments.dropFirst().first == "--test" {
-    test()
-} else {
-    let input = readInput("input.txt")
-    print("Part 1: \(part1(input))")
-    print("Part 2: \(part2(input))")
-}
+runDay(day, part1: part1, part2: part2, test: test)
