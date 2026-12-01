@@ -46,7 +46,7 @@ swift swift/day01.swift
 swift swift/day01.swift --test
 ```
 
-You can scaffold Python and Swift in either order for the same day (`make setup 2` and `make setup 2 IMPL=swift`); neither command replaces existing inputs or solutions.
+You can scaffold Python and Swift in either order for the same day (`make setup 2` and `make setup 2 IMPL=swift`); neither command replaces existing inputs or solutions. The starter files for both languages live in `.templates/`.
 
 ## Links
 

@@ -58,35 +58,8 @@ setup-python:
 	fi; \
 	mkdir -p "$$day_directory"; \
 	touch "$$day_directory/input.txt" "$$day_directory/example.txt"; \
-	printf '%s\n' \
-		'from pathlib import Path' \
-		'' \
-		'' \
-		'def part1(input_data: str) -> str:' \
-		'    """Return the answer for puzzle part 1."""' \
-		'    # Solution here.' \
-		'    return input_data' \
-		'' \
-		'' \
-		'def part2(input_data: str) -> str:' \
-		'    """Return the answer for puzzle part 2."""' \
-		'    # Solution here.' \
-		'    return input_data' \
-		'' \
-		'' \
-		'def read_input(filename: str) -> str:' \
-		'    return (Path(__file__).parent / filename).read_text().strip()' \
-		'' \
-		'' \
-		'if __name__ == "__main__":' \
-		'    input_data = read_input("input.txt")' \
-		'    print(f"Part 1: {part1(input_data)}")' \
-		'    print(f"Part 2: {part2(input_data)}")' \
-		> "$$solution_file"; \
-	{ \
-		printf '%s\n' 'import unittest' '' "import day$${day_number}" '' "class Day$${day_number}Tests(unittest.TestCase):"; \
-		printf '%s\n' '    def test_example(self) -> None:' '        input_data = day'"$$day_number"'.read_input("example.txt")' '' '        self.assertEqual(day'"$$day_number"'.part1(input_data), "")' '        self.assertEqual(day'"$$day_number"'.part2(input_data), "")' '' '    def test_input(self) -> None:' '        input_data = day'"$$day_number"'.read_input("input.txt")' '' '        self.assertEqual(day'"$$day_number"'.part1(input_data), "")' '        self.assertEqual(day'"$$day_number"'.part2(input_data), "")'; \
-	} > "$$test_file"; \
+	cp .templates/day.py "$$solution_file"; \
+	sed "s/DAY_NUMBER/$$day_number/g" .templates/test_day.py > "$$test_file"; \
 	echo "Created Python scaffold for day $$((10#$$day_number)). Run it with: make run $$((10#$$day_number))"
 
 run-python:
@@ -144,7 +117,7 @@ setup-swift:
 	fi; \
 	mkdir -p "python/day$${day_number}"; \
 	touch "python/day$${day_number}/input.txt" "python/day$${day_number}/example.txt"; \
-	sed "s/DAY_NUMBER/$$day_number/g" swift/template.swift > "$$solution_file"; \
+	sed "s/DAY_NUMBER/$$day_number/g" .templates/day.swift > "$$solution_file"; \
 	echo "Created Swift scaffold for day $$((10#$$day_number)). Run it with: make run $$((10#$$day_number)) IMPL=swift"
 
 run-swift:
