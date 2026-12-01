@@ -1,6 +1,6 @@
 from pathlib import Path
-from functools import reduce
-from operator import mul
+from collections import Counter
+from math import prod
 
 
 def part1(input_data: str) -> int:
@@ -15,32 +15,11 @@ def part2(input_data: str) -> int:
 
 def solve(input_data: str, reverse: bool = True) -> int:
     """Common function to solve both parts of the puzzle."""
-    data = process_data(input_data)
+    counts = Counter(int(x) for x in input_data.splitlines())
+    common = counts.most_common()
 
-    sorted_dict = sort_data(data, reverse=reverse)
-
-    return reduce(mul, get_first_n_keys(sorted_dict, 3))
-
-
-def process_data(input_data: str) -> dict[str, int]:
-    """Count the occurrences of each line in the input data and return a dictionary."""
-    data: dict[str, int] = {}
-    for line in input_data.splitlines():
-        if line in data:
-            data[line] += 1
-        else:
-            data[line] = 1
-    return data
-
-
-def sort_data(data: dict[str, int], reverse: bool = True) -> dict[str, int]:
-    """Sort the dictionary by its values and return a new dictionary."""
-    return {key: value for key, value in sorted(data.items(), key=lambda item: item[1], reverse=reverse)}
-
-
-def get_first_n_keys(data: dict[str, int], n: int) -> list[int]:
-    """Get the first n keys from the dictionary and return them as a list of integers."""
-    return [int(x) for x in list(data.keys())[:n]]
+    selected = common[:3] if reverse else common[-3:]
+    return prod(key for key, _ in selected)
 
 
 def read_input(filename: str) -> str:
