@@ -1,6 +1,6 @@
 # Advent of Code
 
-A consolidated archive of Advent of Code solutions and related resources.
+A consolidated archive of Advent of Code solutions.
 
 Solutions are organized by year in the `AdventOfCodeYYYY` directories. Each year retains its original language, tooling, and project layout.
 
