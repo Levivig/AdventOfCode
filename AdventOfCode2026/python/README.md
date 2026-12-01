@@ -12,7 +12,7 @@ Create later day scaffolds with:
 make setup 2
 ```
 
-Each day contains a `dayNN.py` solution plus `input.txt` and `example.txt`. Solutions expose `part1(input_data: str)` and `part2(input_data: str)`; use `example.txt` while developing and put your puzzle input in `input.txt`.
+Each day contains a `dayNN.py` solution plus `input.txt` and `example.txt`. Solutions expose `part1(input_data: str)` and `part2(input_data: str)`; use `example.txt` while developing and put your puzzle input in `input.txt`. Swift days read these same files; you can create the Python scaffold before or after `make setup N IMPL=swift`.
 
 Use the standard-library `unittest` module for tests. Run a day's tests from the repository root, for example:
 
